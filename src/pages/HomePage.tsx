@@ -328,11 +328,134 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ================= 02 / INTEREST: WHY HIRE ME + QUIZ ================= */}
+      {/* ================= 02 / INTEREST: FEATURED PROJECTS (CASE FILES) ================= */}
       <section
         id="interest"
-        className="bg-[#B2ECEE] dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] border-b-[3px] border-[#120D16] dark:border-[#FF1777] py-14"
+        className="border-b-[3px] border-[#120D16] dark:border-[#FF1777]"
       >
+        <div className="py-16 max-w-[1320px] mx-auto px-4 sm:px-8">
+          <ScrollReveal>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="font-mono-label text-xs font-bold uppercase tracking-widest text-[#FF1777]">
+                  02 / CASE FILES
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl uppercase mt-1">
+                  Management Case Files
+                </h2>
+              </div>
+              <Link
+                to="/projects"
+                className="brutal-btn bg-[#FAF6F0] text-[#120D16] px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2"
+              >
+                <span>See all {projects.length} cases</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <ErrorBoundary>
+              {featuredProjects.length === 0 ? (
+                <div className="brutal-card bg-white dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] p-8 text-center">
+                  <p className="font-bold">Projects coming soon.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {featuredProjects.map((proj, idx) => {
+                    const p = proj as typeof proj & {
+                      subject?: string;
+                      linkLabel?: string;
+                      reportPdf?: string;
+                      thumbnailFit?: 'cover' | 'contain';
+                    };
+                    return (
+                      <article
+                        key={p.slug}
+                        className="group brutal-card bg-white dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] overflow-hidden flex flex-col hover:-rotate-1"
+                      >
+                        <Link
+                          to={`/projects/${p.slug}`}
+                          onClick={() =>
+                            track('project_card_click', { slug: p.slug, from: 'home' })
+                          }
+                          className="flex-1 flex flex-col"
+                        >
+                          <div className="overflow-hidden border-b-[3px] border-[#120D16] dark:border-[#FF1777]">
+                            <div className="transition-transform duration-300 group-hover:scale-105">
+                              <MediaPlaceholder
+                                src={p.thumbnail}
+                                alt={p.title}
+                                label={p.subject || p.type}
+                                sublabel={p.title}
+                                color={p.accentColor || '#FF1777'}
+                                textColor="#FAF6F0"
+                                fit={p.thumbnailFit || 'cover'}
+                                eager={idx < 3}
+                                aspectClass="aspect-[4/3]"
+                              />
+                            </div>
+                          </div>
+                          <div className="p-5 pb-3 flex-1 flex flex-col justify-between gap-2">
+                            <div>
+                              <div className="font-mono-label text-[11px] font-bold uppercase text-[#FF1777] mb-1">
+                                {p.subject || p.type} · {p.year}
+                              </div>
+                              <h3 className="font-bold text-lg leading-snug">
+                                {p.title}
+                              </h3>
+                              <p className="text-sm opacity-80 mt-2 line-clamp-2">
+                                {p.oneLiner}
+                              </p>
+                            </div>
+                          </div>
+                        </Link>
+
+                        <div className="px-5 py-3.5 border-t-2 border-[#120D16]/15 dark:border-[#FAF6F0]/15 flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {p.link && (
+                              <a
+                                href={p.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border-2 border-[#120D16] dark:border-[#FAF6F0] bg-[#D4FF1E] text-[#120D16] font-mono-label text-[11px] font-bold uppercase hover:bg-[#FF1777] hover:text-[#FAF6F0] transition-colors"
+                              >
+                                <span>{p.linkLabel || 'Open link'}</span>
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                            )}
+                            {p.reportPdf && p.reportPdf !== p.link && (
+                              <a
+                                href={p.reportPdf}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-sm border-2 border-[#120D16] dark:border-[#FAF6F0] bg-[#B2ECEE] text-[#120D16] font-mono-label text-[11px] font-bold uppercase hover:bg-[#D4FF1E] transition-colors"
+                              >
+                                <span>PDF</span>
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                          <Link
+                            to={`/projects/${p.slug}`}
+                            onClick={() =>
+                              track('project_card_click', { slug: p.slug, from: 'home_footer' })
+                            }
+                            className="font-mono-label text-xs font-bold text-[#FF1777] hover:underline"
+                          >
+                            View case →
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </ErrorBoundary>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================= 03 / WHY HIRE ME + QUIZ ================= */}
+      <section className="bg-[#B2ECEE] dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] py-14">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -341,7 +464,7 @@ export function HomePage() {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono-label text-xs font-bold uppercase tracking-widest text-[#FF1777]">
-                      02 / WHY HIRE ME
+                      03 / WHY HIRE ME
                     </span>
                     <Link
                       to="/about"
@@ -444,26 +567,97 @@ export function HomePage() {
               </div>
 
               {/* Which Hiba Are You Hiring Quiz Card */}
-              <div className="lg:col-span-5 brutal-card bg-[#6600FF] text-[#FAF6F0] p-7 sm:p-9 flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 font-mono-label text-xs font-bold uppercase tracking-widest text-[#D4FF1E] mb-3">
-                    <Brain className="w-4 h-4" aria-hidden="true" />
-                    <span>3-Question Matchmaker</span>
+              <div className="lg:col-span-5 brutal-card bg-[#6600FF] text-[#FAF6F0] p-7 sm:p-8 flex flex-col justify-between gap-5">
+                <div className="space-y-4">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 font-mono-label text-xs font-bold uppercase tracking-widest text-[#D4FF1E] mb-2">
+                      <Brain className="w-4 h-4" aria-hidden="true" />
+                      <span>3-Question Matchmaker</span>
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl uppercase leading-tight mb-2.5">
+                      Which Hiba are you hiring?
+                    </h2>
+                    <p className="text-sm sm:text-base opacity-95 leading-relaxed">
+                      Brand, Product, Consulting, Analytics, Growth, or Operations?
+                      Answer 3 quick prompts and I’ll pull the exact projects I did
+                      for your team.
+                    </p>
                   </div>
-                  <h2 className="font-display text-2xl sm:text-3xl uppercase leading-tight mb-3">
-                    Which Hiba are you hiring?
-                  </h2>
-                  <p className="text-sm sm:text-base opacity-95 leading-relaxed">
-                    Brand, Product, Consulting, Analytics, Growth, or Operations?
-                    Answer 3 quick prompts and I’ll pull the exact projects I did
-                    for your team.
-                  </p>
+
+                  {/* 4 Matchmaker Tracks Preview */}
+                  <div className="rounded-md border-2 border-dashed border-[#FAF6F0]/45 bg-[#120D16]/25 p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 font-mono-label text-[10px] font-bold uppercase tracking-widest text-[#D4FF1E]">
+                      <span>4 Tracks Matched</span>
+                      <span className="text-[#FAF6F0]/80">~20 Secs</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {[
+                        {
+                          num: '01',
+                          title: 'Brand & Product',
+                          desc: 'Positioning & GTM story',
+                          dot: 'bg-[#FF1777]',
+                        },
+                        {
+                          num: '02',
+                          title: 'PM & Growth',
+                          desc: 'Roadmaps & UX loops',
+                          dot: 'bg-[#D4FF1E]',
+                        },
+                        {
+                          num: '03',
+                          title: 'Consulting',
+                          desc: 'MECE sizing & pricing',
+                          dot: 'bg-[#B2ECEE]',
+                        },
+                        {
+                          num: '04',
+                          title: 'Analytics & Ops',
+                          desc: 'Models, margins & flow',
+                          dot: 'bg-[#FF5A1F]',
+                        },
+                      ].map((item) => (
+                        <button
+                          key={item.num}
+                          type="button"
+                          onClick={() => {
+                            setQuizOpen(true);
+                            track('quiz_track_preview_click', { track: item.title });
+                          }}
+                          className="text-left p-2.5 rounded-sm border-2 border-[#120D16] bg-[#FAF6F0] text-[#120D16] hover:bg-[#D4FF1E] transition-colors group"
+                        >
+                          <div className="flex items-center justify-between gap-1.5 mb-0.5">
+                            <span className="font-mono-label text-[10px] font-bold uppercase opacity-70">
+                              {item.num}
+                            </span>
+                            <span
+                              className={`w-2.5 h-2.5 rounded-xs border border-[#120D16] ${item.dot}`}
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <div className="font-bold text-xs leading-snug">
+                            {item.title}
+                          </div>
+                          <div className="text-[11px] opacity-80 leading-tight mt-0.5">
+                            {item.desc}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-label text-[10px] font-bold uppercase text-[#FAF6F0]/90">
+                      <span>✓ 3 quick prompts</span>
+                      <span>✓ Curated case files</span>
+                      <span>✓ Role fit summary</span>
+                    </div>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setQuizOpen(true)}
-                  className="mt-6 brutal-btn bg-[#D4FF1E] text-[#120D16] px-6 py-3 text-sm font-bold inline-flex items-center justify-center gap-2 w-full sm:w-auto"
+                  className="brutal-btn bg-[#D4FF1E] text-[#120D16] px-6 py-3 text-sm font-bold inline-flex items-center justify-center gap-2 w-full"
                 >
                   <Sparkles className="w-4 h-4 text-[#FF1777]" aria-hidden="true" />
                   <span>Take the 20-sec quiz</span>
@@ -472,127 +666,6 @@ export function HomePage() {
             </div>
           </ScrollReveal>
         </div>
-      </section>
-
-      {/* ================= 03 / FEATURED PROJECTS ================= */}
-      <section className="py-16 max-w-[1320px] mx-auto px-4 sm:px-8">
-        <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="font-mono-label text-xs font-bold uppercase tracking-widest text-[#FF1777]">
-                03 / CASE FILES
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl uppercase mt-1">
-                Management Case Files
-              </h2>
-            </div>
-            <Link
-              to="/projects"
-              className="brutal-btn bg-[#FAF6F0] text-[#120D16] px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2"
-            >
-              <span>See all {projects.length} cases</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ErrorBoundary>
-            {featuredProjects.length === 0 ? (
-              <div className="brutal-card bg-white dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] p-8 text-center">
-                <p className="font-bold">Projects coming soon.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featuredProjects.map((proj, idx) => {
-                  const p = proj as typeof proj & {
-                    subject?: string;
-                    linkLabel?: string;
-                    reportPdf?: string;
-                    thumbnailFit?: 'cover' | 'contain';
-                  };
-                  return (
-                    <article
-                      key={p.slug}
-                      className="group brutal-card bg-white dark:bg-[#1A1324] text-[#120D16] dark:text-[#FAF6F0] overflow-hidden flex flex-col hover:-rotate-1"
-                    >
-                      <Link
-                        to={`/projects/${p.slug}`}
-                        onClick={() =>
-                          track('project_card_click', { slug: p.slug, from: 'home' })
-                        }
-                        className="flex-1 flex flex-col"
-                      >
-                        <div className="overflow-hidden border-b-[3px] border-[#120D16] dark:border-[#FF1777]">
-                          <div className="transition-transform duration-300 group-hover:scale-105">
-                            <MediaPlaceholder
-                              src={p.thumbnail}
-                              alt={p.title}
-                              label={p.subject || p.type}
-                              sublabel={p.title}
-                              color={p.accentColor || '#FF1777'}
-                              textColor="#FAF6F0"
-                              fit={p.thumbnailFit || 'cover'}
-                              eager={idx < 3}
-                              aspectClass="aspect-[4/3]"
-                            />
-                          </div>
-                        </div>
-                        <div className="p-5 pb-3 flex-1 flex flex-col justify-between gap-2">
-                          <div>
-                            <div className="font-mono-label text-[11px] font-bold uppercase text-[#FF1777] mb-1">
-                              {p.subject || p.type} · {p.year}
-                            </div>
-                            <h3 className="font-bold text-lg leading-snug">
-                              {p.title}
-                            </h3>
-                            <p className="text-sm opacity-80 mt-2 line-clamp-2">
-                              {p.oneLiner}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
-
-                      <div className="px-5 py-3.5 border-t-2 border-[#120D16]/15 dark:border-[#FAF6F0]/15 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {p.link && (
-                            <a
-                              href={p.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border-2 border-[#120D16] dark:border-[#FAF6F0] bg-[#D4FF1E] text-[#120D16] font-mono-label text-[11px] font-bold uppercase hover:bg-[#FF1777] hover:text-[#FAF6F0] transition-colors"
-                            >
-                              <span>{p.linkLabel || 'Open link'}</span>
-                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                            </a>
-                          )}
-                          {p.reportPdf && p.reportPdf !== p.link && (
-                            <a
-                              href={p.reportPdf}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-sm border-2 border-[#120D16] dark:border-[#FAF6F0] bg-[#B2ECEE] text-[#120D16] font-mono-label text-[11px] font-bold uppercase hover:bg-[#D4FF1E] transition-colors"
-                            >
-                              <span>PDF</span>
-                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                        <Link
-                          to={`/projects/${p.slug}`}
-                          onClick={() =>
-                            track('project_card_click', { slug: p.slug, from: 'home_footer' })
-                          }
-                          className="font-mono-label text-xs font-bold text-[#FF1777] hover:underline"
-                        >
-                          View case →
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </ErrorBoundary>
-        </ScrollReveal>
       </section>
 
       {/* ================= 04 / DESIRE: TEARDOWN LAB + AWARDS ================= */}
