@@ -129,6 +129,7 @@ export function ProjectsPage() {
                     reportPdf?: string;
                     secondaryLink?: string;
                     thumbnailFit?: 'cover' | 'contain';
+                    thumbnailObjectPosition?: string;
                   };
                   return (
                     <article
@@ -155,6 +156,7 @@ export function ProjectsPage() {
                               color={p.accentColor || '#FF1777'}
                               textColor="#FAF6F0"
                               fit={p.thumbnailFit || 'cover'}
+                              objectPosition={p.thumbnailObjectPosition}
                               aspectClass="aspect-[4/3]"
                             />
                           </div>

@@ -366,6 +366,7 @@ export function HomePage() {
                       linkLabel?: string;
                       reportPdf?: string;
                       thumbnailFit?: 'cover' | 'contain';
+                      thumbnailObjectPosition?: string;
                     };
                     return (
                       <article
@@ -389,6 +390,7 @@ export function HomePage() {
                                 color={p.accentColor || '#FF1777'}
                                 textColor="#FAF6F0"
                                 fit={p.thumbnailFit || 'cover'}
+                                objectPosition={p.thumbnailObjectPosition}
                                 eager={idx < 3}
                                 aspectClass="aspect-[4/3]"
                               />

@@ -204,6 +204,13 @@ export function ProjectDetailPage() {
             color={project.accentColor || '#FF1777'}
             textColor="#FAF6F0"
             fit={project.thumbnailFit || 'cover'}
+            objectPosition={
+              (
+                project as typeof project & {
+                  thumbnailObjectPosition?: string;
+                }
+              ).thumbnailObjectPosition
+            }
             aspectClass="aspect-[16/9]"
           />
         </div>

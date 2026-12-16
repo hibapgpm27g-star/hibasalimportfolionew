@@ -33,7 +33,7 @@ export function ThirtySecondModal() {
         type="button"
         onClick={handleOpen}
         aria-label="Open 30-second version summary"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 animate-wobble brutal-btn bg-[#FF1777] text-[#FAF6F0] px-4 py-2.5 sm:px-5 sm:py-3 font-mono-label text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 no-print"
+        className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 animate-wobble brutal-btn bg-[#FF1777] text-[#FAF6F0] px-4 py-2.5 sm:px-5 sm:py-3 font-mono-label text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 no-print"
       >
         <Zap className="w-4 h-4 fill-[#D4FF1E] text-[#D4FF1E]" aria-hidden="true" />
         <span>30-Second Version</span>

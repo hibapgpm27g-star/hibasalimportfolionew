@@ -6,7 +6,6 @@
 
 import vayoraImg from '../assets/images/vayora_air_comfort_1797416418977.jpg';
 import musafirImg from '../assets/images/musafir_india_tourism_1797416419210.jpg';
-import bayerImg from '../assets/images/bayer_sustainable_delivery_1797416421171.jpg';
 import goZeroImg from '../assets/images/go_zero_retail_freezer_1797416420228.jpg';
 import foruImg from '../assets/images/foru_digital_retail_1797416420562.jpg';
 import qmentrImg from '../assets/images/qmentr_mentorship_platform_1797416421903.jpg';
@@ -142,7 +141,8 @@ export const projects = [
     quizTracks: ['ops', 'brand', 'consulting'],
     year: '2026',
     role: 'Group 7 · Live Corporate Research Team',
-    thumbnail: bayerImg,
+    thumbnail: '/assets/aistudio/image_b7cbaa57.png',
+    thumbnailObjectPosition: 'object-[33%_50%]',
     accentColor: '#FF5A1F',
     featured: true,
     oneLiner:
