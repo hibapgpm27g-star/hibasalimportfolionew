@@ -41,12 +41,12 @@ export const site = {
     },
     {
       id: 'cases',
-      value: '6',
-      numericTarget: 6,
+      value: '8',
+      numericTarget: 8,
       suffix: '',
       label: 'Management Case Files',
       story:
-        'Bayer Live Project, Vayora, Musafir Tourism Analytics, Qmentr, ForU RFP, and Go Zero—backed by primary data & PDFs.',
+        'Vayora, Musafir Tourism Analytics, Bayer Live Project, Go Zero, ForU RFP, Qmentr, 2/GO Perfumes, and SPMS DigiCampus—backed by data & PDFs.',
       bg: '#FF5A1F',
       textColor: '#FAF6F0',
     },
@@ -211,8 +211,8 @@ export const site = {
       ],
       proofPoints: [
         {
-          label: '6 Management Case Files',
-          detail: 'Consumer Behaviour, Analytics, Strategy, Live Ops & Retail.',
+          label: '8 Management Case Files',
+          detail: 'Consumer Behaviour, Analytics, Strategy, Live Ops, Retail & Brand.',
           to: '/projects',
         },
         {
@@ -222,7 +222,7 @@ export const site = {
         },
         {
           label: 'Live Sites & Research PDFs',
-          detail: 'Explore Vayora, Musafir Insights, Bayer, ForU, Qmentr & Go Zero.',
+          detail: 'Explore Vayora, Musafir, Bayer, Go Zero, ForU, Qmentr, 2/GO & SPMS.',
           to: '/projects',
         },
       ],

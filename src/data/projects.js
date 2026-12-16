@@ -408,4 +408,64 @@ export const projects = [
     link: 'https://2goperfumes.netlify.app/',
     linkLabel: 'Open Live 2/GO Website',
   },
+  {
+    slug: 'spms-student-parcel-management',
+    title: 'SPMS — Student Parcel Management System',
+    subject: 'Operations Management · DigiCampus Module',
+    type: 'Operations Management',
+    category: 'Operations & Supply Chain',
+    quizTracks: ['ops', 'product'],
+    year: '2026',
+    role: 'Operations & Systems Design',
+    thumbnail: '/assets/aistudio/spms_operations_overview.png',
+    thumbnailFit: 'contain',
+    accentColor: '#6600FF',
+    featured: true,
+    oneLiner:
+      'Campus mailroom bottlenecks → DigiCampus-integrated SPMS with 16-step tracking, auto rack/bin allocation, 14-field database & 6 live KPIs.',
+    headlineStat: {
+      value: '4 Racks · 256 Bins',
+      label: '1,842 parcels tracked at 78% utilization across 16 workflow steps, 14 database fields & 6 service KPIs',
+    },
+    problem:
+      'Campus security desks face manual parcel logs, disorganised storage piles, slow package retrieval, misplacement risk, and zero live visibility for students waiting on Amazon, Flipkart, Myntra, and Meesho deliveries.',
+    insight:
+      'Embedding SPMS directly as a native module inside DigiCampus—right alongside Academics, Calendar, Wallet, and Messages—turns passive delivery waiting into a self-service workflow with exact Rack & Bin visibility and verified handovers.',
+    idea:
+      'Design an end-to-end Student Parcel Management System uniting a 16-step operational tracking journey, a 14-attribute relational parcel database, automated Rack A–D / Bin slotting, and a 5-view live dashboard (Summary, Inventory Overview, Parcel Analytics, Operational Performance, and Student Module).',
+    execution:
+      'Mapped the full 16-step Parcel Tracking Journey (Courier Arrival → Security Entry → Student Validation → Auto Rack & Bin Allocation → Student Notification → OTP/ID Handover → Collected Status Update), specified the 14-field schema (Timestamps, Damage Status, Misplacement Flag, Staff ID), and prototyped dashboards tracking 1,842 total parcels across 4 racks (256 bins).',
+    result:
+      'Established a closed-loop mailroom operating model governed by 6 KPIs (Average Retrieval Time, Rack Utilization %, Collection Rate %, Average Storage Duration, Overdue Parcels, and Inventory Accuracy %) plus a student "Collect Now" screen displaying live Rack & Bin coordinates (e.g., Ready · Rack A · Bin 14).',
+    gallery: [
+      {
+        src: '/assets/aistudio/spms_operations_overview.png',
+        caption: 'Operations Overview — 1,842 Total Parcels, 96 Today’s Arrivals, 71 Pickups & 78% Rack Utilization',
+        color: '#6600FF',
+      },
+      {
+        src: '/assets/aistudio/spms_inventory_overview.png',
+        caption: 'Inventory Overview — Live occupancy across 4 active racks & 256 bins (Ground Lobby, Annex, Hostel & Cold/Fragile)',
+        color: '#B2ECEE',
+      },
+      {
+        src: '/assets/aistudio/spms_parcel_analytics.png',
+        caption: 'Parcel Analytics — 14-day inflow trend, courier mix (Amazon, Flipkart, Myntra, Meesho) & size split',
+        color: '#D4FF1E',
+      },
+    ],
+    tools: [
+      'Operations',
+      'Process Flow',
+      'Inventory Control',
+      'Dashboard Design',
+      'Database Schema',
+      'Product Management',
+    ],
+    learning:
+      'Embedding parcel alerts inside the campus app students already open daily—backed by automated bin allocation and OTP/Student ID verification—turns a messy physical queue into a measurable, auditable inventory system.',
+    link: '/assets/aistudio/OPERATIONAL_MANAGEMENT__f41d9a2e.pdf',
+    linkLabel: 'Read Operations Report (PDF)',
+    reportPdf: '/assets/aistudio/OPERATIONAL_MANAGEMENT__f41d9a2e.pdf',
+  },
 ];
