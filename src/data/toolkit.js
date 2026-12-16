@@ -1,0 +1,125 @@
+// ============================================================================
+// TOOLKIT DATA — Skills percentages + 5 tool domains.
+// Clicking a skill card expands to show matching projects from src/data/projects.js.
+// ============================================================================
+
+export const skillCards = [
+  {
+    id: 'skill-brand',
+    title: 'Brand & Product Marketing',
+    percent: 88,
+    icon: 'Megaphone',
+    color: '#FF1777',
+    textColor: '#FAF6F0',
+    matchTracks: ['brand'],
+    matchKeywords: ['brand', 'consumer insights', 'positioning', 'gtm', 'messaging'],
+    summary: 'Positioning, brand architecture, GTM launches, and consumer storytelling.',
+  },
+  {
+    id: 'skill-consulting',
+    title: 'Structured Consulting',
+    percent: 85,
+    icon: 'Compass',
+    color: '#D4FF1E',
+    textColor: '#120D16',
+    matchTracks: ['consulting'],
+    matchKeywords: ['consulting', 'strategy', 'mece', 'cag', 'vrio'],
+    subline:
+      'Structured problem-solving · Issue trees · Market sizing · MECE · Slide storytelling',
+    summary: 'MECE problem framing, hypothesis trees, and boardroom-ready decks.',
+  },
+  {
+    id: 'skill-strategy',
+    title: 'Product & Growth Strategy',
+    percent: 86,
+    icon: 'Target',
+    color: '#B2ECEE',
+    textColor: '#120D16',
+    matchTracks: ['product'],
+    matchKeywords: ['product', 'growth', 'pricing', 'roadmap', 'platform'],
+    summary: 'Activation loops, pricing ladders, category entry, and commercial logic.',
+  },
+  {
+    id: 'skill-analytics',
+    title: 'Analytics & Insights',
+    percent: 82,
+    icon: 'BarChart3',
+    color: '#FF5A1F',
+    textColor: '#FAF6F0',
+    matchTracks: ['ops'],
+    matchKeywords: ['analytics', 'sql', 'power bi', 'tableau', 'python', 'excel', 'ols', 'k-means'],
+    summary: 'Regression modeling, cohort reads, SQL querying, and BI storytelling.',
+  },
+  {
+    id: 'skill-supply-chain',
+    title: 'Supply Chain & Operations',
+    percent: 90,
+    icon: 'Truck',
+    color: '#6600FF',
+    textColor: '#FAF6F0',
+    matchTracks: ['ops'],
+    matchKeywords: ['supply chain', 'operations', 'ops', 'solver', 'margin', 'primavera', 'channel'],
+    summary: 'Retail margins, inventory velocity, sourcing, and last-mile route logic.',
+  },
+  {
+    id: 'skill-leadership',
+    title: 'Product Design & Craft',
+    percent: 89,
+    icon: 'Sparkles',
+    color: '#FAF6F0',
+    textColor: '#120D16',
+    matchTracks: ['product', 'brand'],
+    matchKeywords: ['design', 'figma', 'wireframe', 'prototype', 'packaging', 'ux', 'dashboard'],
+    summary: 'Design thinking, cross-functional sprints, and shipping from zero to one.',
+  },
+];
+
+export const toolStack = [
+  {
+    num: '01',
+    title: 'Brand & Product',
+    color: '#FF1777',
+    textColor: '#FAF6F0',
+    tools: ['Brand strategy', 'Product management', 'Consumer insights', 'GTM'],
+  },
+  {
+    num: '02',
+    title: 'Analytics & Data',
+    color: '#D4FF1E',
+    textColor: '#120D16',
+    tools: ['Excel', 'Power BI', 'SQL', 'Tableau', 'Python'],
+  },
+  {
+    num: '03',
+    title: 'Operations & Design',
+    color: '#B2ECEE',
+    textColor: '#120D16',
+    tools: ['Design thinking', 'Procurement', 'Sourcing', 'Merchandising'],
+  },
+  {
+    num: '04',
+    title: 'Strategy & Finance Tools',
+    color: '#FF5A1F',
+    textColor: '#FAF6F0',
+    tools: [
+      'Oracle Primavera P6 — project scheduling, critical path, resource planning',
+      'TallyPrime',
+      'Excel Solver',
+      'LINGO',
+    ],
+  },
+  {
+    num: '05',
+    title: 'Design & consulting',
+    color: '#6600FF',
+    textColor: '#FAF6F0',
+    tools: [
+      'Figma',
+      'Wireframing',
+      'Prototyping',
+      'User flows',
+      'Structured problem-solving',
+      'Slide storytelling',
+    ],
+  },
+];
