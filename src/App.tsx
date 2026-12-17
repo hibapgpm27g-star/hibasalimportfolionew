@@ -10,6 +10,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ThirtySecondModal } from './components/ThirtySecondModal';
+import { FloatingPixelAvatar } from './components/FloatingPixelAvatar';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 import { HomePage } from './pages/HomePage';
@@ -67,6 +68,7 @@ export default function App() {
         </main>
         <Footer />
         <ThirtySecondModal />
+        <FloatingPixelAvatar />
       </HashRouter>
     </ThemeProvider>
   );
