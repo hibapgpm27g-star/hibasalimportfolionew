@@ -35,7 +35,7 @@ export const site = {
       suffix: '',
       label: 'Management brain: live',
       story:
-        'Deep in Brand, Product Management, Consulting, Growth, Analytics, and Operations sprints.',
+        'Deep in Marketing, Market Analytics, Consulting, Sales, Brand, Product Management, Growth, and Operations sprints.',
       bg: '#B2ECEE',
       textColor: '#120D16',
     },
@@ -127,11 +127,12 @@ export const site = {
   ],
 
   marqueeItems: [
-    'BRAND STRATEGY',
-    'PRODUCT MANAGEMENT',
+    'BRAND & MARKETING',
+    'MARKET ANALYTICS',
     'CONSULTING',
+    'SALES & CHANNEL',
+    'PRODUCT MANAGEMENT',
     'GROWTH & OPS',
-    'ANALYTICS',
     'DESIGN THINKING',
   ],
 
@@ -193,7 +194,7 @@ export const site = {
       headline: 'ONE HIRE. TWO BRAINS. ZERO FLUFF.',
       usp: 'Product-design management meets MBA strategy and ops rigour. I speak fluent moodboard AND fluent P&L.',
       targetEmployer:
-        'Built for teams hiring across Brand, Product Marketing, Product Management, Analytics, Growth, Operations and Strategy.',
+        'Built for teams hiring across Marketing, Market Analytics, Consulting, Sales, Brand, Product Management, Growth, Operations and Strategy.',
       promise: "I'll bring the big idea AND the business case.",
       whatYouGet: [
         {

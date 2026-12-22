@@ -23,7 +23,7 @@ export function ContactPage() {
   usePageMeta({
     title: 'Contact — Let’s Make Some Noise',
     description:
-      'Get in touch with Hiba for Brand, Product Marketing, Product Management, Analytics, Growth, Operations, Consulting, or Strategy roles.',
+      'Get in touch with Hiba for Marketing, Market Analytics, Consulting, Sales, Brand, Product Management, Growth, Operations, or Strategy roles.',
     path: '/contact',
   });
 
@@ -59,9 +59,9 @@ export function ContactPage() {
             LET’S MAKE SOME NOISE
           </h1>
           <p className="mt-3 text-base sm:text-lg max-w-3xl opacity-95">
-            Hiring for Brand, Product Marketing, Product Management, Analytics,
-            Growth, Operations, Consulting, or Strategy? Drop a note below or grab
-            my resume directly.
+            Hiring for Marketing, Market Analytics, Consulting, Sales, Brand,
+            Product Management, Growth, Operations, or Strategy? Drop a note below
+            or grab my resume directly.
           </p>
         </div>
       </section>
@@ -280,9 +280,10 @@ export function ContactPage() {
                     className="w-full px-4 py-3 rounded-md border-2 border-[#120D16] dark:border-[#FF1777] bg-[#FAF6F0] dark:bg-[#0E0A14] text-[#120D16] dark:text-[#FAF6F0] text-sm font-medium"
                   >
                     <option value="Brand / Product Marketing">Brand / Product Marketing</option>
-                    <option value="Product Management">Product Management</option>
+                    <option value="Market Analytics, Growth & Operations">Market Analytics, Growth &amp; Operations</option>
                     <option value="Consulting & Strategy">Consulting &amp; Strategy</option>
-                    <option value="Analytics, Growth & Operations">Analytics, Growth &amp; Operations</option>
+                    <option value="Sales & Channel Strategy">Sales &amp; Channel Strategy</option>
+                    <option value="Product Management">Product Management</option>
                     <option value="Speaking / Case Collab">Speaking / Case Collab</option>
                   </select>
                 </div>

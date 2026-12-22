@@ -13,7 +13,7 @@ export const faq = [
     id: 'faq-2',
     question: 'What kind of roles are you looking for?',
     answer:
-      'Brand Management, Product Marketing, Product Management, Analytics, Growth, Operations, Consulting, and Strategy roles where creative instincts and commercial rigor both matter.',
+      'Marketing, Market Analytics, Consulting, Sales, Brand Management, Product Management, Growth, Operations, and Strategy roles where creative instincts and commercial rigor both matter.',
   },
   {
     id: 'faq-3',

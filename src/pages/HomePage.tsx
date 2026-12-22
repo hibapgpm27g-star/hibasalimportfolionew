@@ -202,7 +202,7 @@ export function HomePage() {
               </p>
 
               <div className="font-mono-label text-xs uppercase tracking-wider font-bold text-[#6600FF] dark:text-[#D4FF1E]">
-                Open to: Brand · Product Marketing · Product Management · Analytics · Growth · Ops · Strategy
+                Open to: Marketing · Market Analytics · Consulting · Sales · Brand · Product Management · Growth · Ops · Strategy
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -580,9 +580,9 @@ export function HomePage() {
                       Which Hiba are you hiring?
                     </h2>
                     <p className="text-sm sm:text-base opacity-95 leading-relaxed">
-                      Brand, Product, Consulting, Analytics, Growth, or Operations?
-                      Answer 3 quick prompts and I’ll pull the exact projects I did
-                      for your team.
+                      Marketing, Market Analytics, Consulting, Sales, Brand, Product,
+                      Growth, or Operations? Answer 3 quick prompts and I’ll pull
+                      the exact projects I did for your team.
                     </p>
                   </div>
 

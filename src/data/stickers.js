@@ -126,7 +126,7 @@ export const stickerPool = {
       label: "Let's talk →",
       category: 'CTA',
       to: '/contact',
-      story: 'Open to Brand, Product Marketing, Product Management, Analytics, Growth, Operations, Consulting & Strategy.',
+      story: 'Open to Marketing, Market Analytics, Consulting, Sales, Brand, Product Management, Growth, Operations & Strategy.',
     },
   ],
 };
